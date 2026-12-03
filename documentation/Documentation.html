@@ -219,7 +219,9 @@ cannot be deleted but can be modified. Click on <span class="button">New...</spa
 
 <p>A task consists of a schedule and a command. The schedule accepts five minute, hour, day-of-month, month and day-of-week fields, such as <span class="path">0 9 * * 1-5</span>. Lists, ranges and steps are supported, as are <span class="path">@reboot</span>, <span class="path">@hourly</span>, <span class="path">@daily</span>, <span class="path">@weekly</span>, <span class="path">@monthly</span> and <span class="path">@yearly</span>.</p>
 
-<p>The persistent Calendar Deskbar replicant checks these tasks once per minute and launches matching commands through <span class="path">/bin/sh</span> as the current user. It continues scheduling while the main Calendar window is closed. Choosing <span class="menu">Quit Calendar</span> from the replicant stops the scheduler and removes the replicant.</p>
+<p>Choose <span class="menu">Every...</span> under <span class="menu">Common schedule</span> to repeat after a custom number of minutes, hours, days, weeks, months or years. For example, enter 3, choose <span class="menu">Months</span>, and enter the first run date and time as <span class="path">2026-12-31 09:00</span>. Calendar uses local time. Monthly and yearly repeats use the last day of shorter months, then return to the original day when possible.</p>
+
+<p>The persistent Calendar Deskbar replicant checks these tasks once per minute and launches matching commands through <span class="path">/bin/sh</span> as the current user. It continues scheduling while the main Calendar window is closed. Choosing <span class="menu">Quit Calendar</span> from the replicant stops the scheduler and removes the replicant. Missed runs are skipped.</p>
 
 <h2>
 <a href="#"><img src="images/up.png" style="border:none;float:right" alt="index" /></a>

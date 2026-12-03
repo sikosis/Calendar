@@ -235,7 +235,7 @@ CalendarDeskbarView::_RunDueTasks(bool startup)
 			? TaskSchedule::IsStartup(tasks[index].schedule)
 			: TaskSchedule::Matches(tasks[index].schedule,
 				localTime.tm_min, localTime.tm_hour, localTime.tm_mday,
-				localTime.tm_mon + 1, localTime.tm_wday);
+				localTime.tm_mon + 1, localTime.tm_wday, localTime.tm_year + 1900);
 		if (shouldRun)
 			_LaunchTask(tasks[index].command.c_str());
 	}

@@ -11,6 +11,8 @@
 
 
 class BButton;
+class BMenuField;
+class BPopUpMenu;
 class BTextControl;
 
 
@@ -29,6 +31,7 @@ public:
 
 private:
 	void			_Save();
+	void			_SetIntervalMode(bool enabled);
 
 	static const uint32 kSavePressed = 1000;
 	static const uint32 kCancelPressed = 1001;
@@ -37,6 +40,11 @@ private:
 	BMessenger		fTarget;
 	int32			fTaskIndex;
 	BTextControl*	fScheduleControl;
+	BTextControl*	fIntervalCount;
+	BPopUpMenu*	fIntervalUnits;
+	BMenuField*	fIntervalUnitField;
+	BTextControl*	fFirstRunControl;
+	bool			fIntervalMode;
 	BTextControl*	fCommandControl;
 	BButton*		fSaveButton;
 };

@@ -37,6 +37,15 @@ main()
 	assert(TaskModel::IsValidCommand("echo hello"));
 	assert(!TaskModel::IsValidCommand(""));
 	assert(!TaskModel::IsValidCommand("echo one\necho two"));
+
+	assert(model.AddTask("@every:3m:2026-10-31T09:15", "echo quarterly task"));
+	TaskModel reloaded;
+	reloaded.Load(model.Serialize());
+	assert(reloaded.Tasks().size() == 3);
+	assert(reloaded.Tasks()[2].schedule == "@every:3m:2026-10-31T09:15");
+	assert(reloaded.Tasks()[2].command == "echo quarterly task");
+	assert(reloaded.UpdateTask(2, "@every:2w:2026-11-01T09:15", "echo edited"));
+	assert(reloaded.Tasks()[2].schedule == "@every:2w:2026-11-01T09:15");
 	return 0;
 }
 //---------------------------------------------------------------------------------------------------------------------------------//

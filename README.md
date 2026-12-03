@@ -1,4 +1,4 @@
-# ![Calendar Icon](documentation/images/calendar_icon_64.png) Calendar [![platform](https://img.shields.io/badge/platform-Haiku-blue)](https://www.haiku-os.org/) ![build](https://img.shields.io/badge/build-active-brightgreen) ![license](https://img.shields.io/badge/license-MIT-blue) ![version](https://img.shields.io/badge/version-0.8.0-orange) [![hey](https://img.shields.io/badge/scripting-hey-teal)](#scripting)
+# ![Calendar Icon](documentation/images/calendar_icon_64.png) Calendar [![platform](https://img.shields.io/badge/platform-Haiku-blue)](https://www.haiku-os.org/) ![build](https://img.shields.io/badge/build-active-brightgreen) ![license](https://img.shields.io/badge/license-MIT-blue) ![version](https://img.shields.io/badge/version-0.9.0-orange) [![hey](https://img.shields.io/badge/scripting-hey-teal)](#scripting)
 
 Calendar is a native Haiku application to manage your appointments.
 
@@ -61,19 +61,23 @@ make test
 On Haiku, build and test an installable package from the repository root:
 
 ```sh
-packaging/build-hpkg.sh
+make hpkg
 ```
+
+This delegates to `packaging/build-hpkg.sh`, which runs the portable tests,
+performs a clean Calendar build, regenerates and binds translations, and creates
+the package.
 
 The package is written to:
 
 ```
-packages/hcalendar-0.8.0-1-<architecture>.hpkg
+packages/hcalendar-0.9.0-1-<architecture>.hpkg
 ```
 
 Install it with `pkgman`, substituting the generated filename:
 
 ```sh
-pkgman install ./packages/hcalendar-0.8.0-1-x86_64.hpkg
+pkgman install ./packages/hcalendar-0.9.0-1-x86_64.hpkg
 ```
 
 This standalone edition uses the package name `hcalendar` and the
@@ -94,7 +98,7 @@ closed.
 For a secondary 32-bit build on 64-bit Haiku, run:
 
 ```sh
-setarch x86 packaging/build-hpkg.sh
+setarch x86 make hpkg
 ```
 
 > [!WARNING]

@@ -35,7 +35,7 @@
 
 const char* kAppName = B_TRANSLATE_SYSTEM_NAME("Calendar");
 const char* kSignature = "application/x-vnd.hcalendar";
-const char* const kVersion = "0.8.0";
+const char* const kVersion = "0.9.0";
 const uint32 kQuitCalendarCompletely = 'kqca';
 
 #undef B_TRANSLATION_CONTEXT

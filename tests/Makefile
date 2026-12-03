@@ -29,10 +29,12 @@ scripting_utils_test: scripting_utils_test.cpp ../main/src/utils/ScriptingUtils.
 	$(CXX) $(CXXFLAGS) -I../main/src/utils $^ -o $@
 
 task_model_test: task_model_test.cpp ../main/src/utils/TaskModel.cpp \
-		../main/src/utils/TaskSchedule.cpp
+		../main/src/utils/TaskSchedule.cpp ../main/src/utils/ClockTime.cpp \
+		../main/src/utils/ScriptingUtils.cpp
 	$(CXX) $(CXXFLAGS) -I../main/src/utils $^ -o $@
 
-task_schedule_test: task_schedule_test.cpp ../main/src/utils/TaskSchedule.cpp
+task_schedule_test: task_schedule_test.cpp ../main/src/utils/TaskSchedule.cpp \
+		../main/src/utils/ClockTime.cpp ../main/src/utils/ScriptingUtils.cpp
 	$(CXX) $(CXXFLAGS) -I../main/src/utils $^ -o $@
 
 year_progress_test: year_progress_test.cpp ../main/src/utils/YearProgress.cpp
