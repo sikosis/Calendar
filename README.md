@@ -37,10 +37,12 @@ Credit to the original authors, whose work this builds directly upon.
 
 ## Build
 
-From the `main` directory, run:
+From the repository root on Haiku, run `make`. The Calendar executable is
+written to the root-level `objects.*` directory.
+
+To regenerate and bind translations, run these from the same directory:
 
 ```sh
-make
 make catkeys
 make bindcatalogs
 ```

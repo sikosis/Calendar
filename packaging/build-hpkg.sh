@@ -45,10 +45,10 @@ echo "Running portable tests..."
 make -C "$sourceDirectory/tests" clean test
 
 echo "Building Calendar and binding translations..."
-make -C "$sourceDirectory/main" OBJ_DIR="$objectDirectory" clean
-make -C "$sourceDirectory/main" OBJ_DIR="$objectDirectory"
-make -C "$sourceDirectory/main" OBJ_DIR="$objectDirectory" catkeys
-make -C "$sourceDirectory/main" OBJ_DIR="$objectDirectory" bindcatalogs
+make -C "$sourceDirectory" OBJ_DIR="$objectDirectory" clean
+make -C "$sourceDirectory" OBJ_DIR="$objectDirectory"
+make -C "$sourceDirectory" OBJ_DIR="$objectDirectory" catkeys
+make -C "$sourceDirectory" OBJ_DIR="$objectDirectory" bindcatalogs
 
 stageDirectory="$(mktemp -d "${TMPDIR:-/tmp}/calendar-package.XXXXXXXX")"
 trap 'rm -rf "$stageDirectory"' EXIT HUP INT TERM
@@ -57,7 +57,7 @@ mkdir -p "$stageDirectory/apps"
 mkdir -p "$stageDirectory/data/deskbar/menu/Applications"
 mkdir -p "$stageDirectory/documentation/packages/hcalendar"
 
-cp "$sourceDirectory/main/$objectDirectory/Calendar" \
+cp "$sourceDirectory/$objectDirectory/Calendar" \
 	"$stageDirectory/apps/Calendar"
 cp -R "$sourceDirectory/documentation/." \
 	"$stageDirectory/documentation/packages/hcalendar"
