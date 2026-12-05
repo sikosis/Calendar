@@ -39,6 +39,8 @@ Credit to the original authors, whose work this builds directly upon.
 
 From the repository root on Haiku, run `make`. The Calendar executable is
 written to the root-level `objects.*` directory.
+If your checkout is nested under a parent folder such as `~/calendar`, run
+`make -C Calendar` from that parent folder.
 
 To regenerate and bind translations, run these from the same directory:
 
@@ -68,18 +70,20 @@ make hpkg
 
 This delegates to `packaging/build-hpkg.sh`, which runs the portable tests,
 performs a clean Calendar build, regenerates and binds translations, and creates
-the package.
+the package. After a successful build, `make hpkg` publishes the new package
+via `umami publish` when `umami` is available in `PATH`. Run
+`packaging/build-hpkg.sh` directly to build without publishing.
 
 The package is written to:
 
 ```
-packages/hcalendar-0.9.0-1-<architecture>.hpkg
+packages/hcalendar-0.9.0-2-<architecture>.hpkg
 ```
 
 Install it with `pkgman`, substituting the generated filename:
 
 ```sh
-pkgman install ./packages/hcalendar-0.9.0-1-x86_64.hpkg
+pkgman install ./packages/hcalendar-0.9.0-2-x86_64.hpkg
 ```
 
 This standalone edition uses the package name `hcalendar` and the

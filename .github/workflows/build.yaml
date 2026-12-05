@@ -24,7 +24,7 @@ jobs:
       - name: Build package
         run: |
           pkgman update -y cmd:gcc makefile_engine gcc_syslibs_devel
-          make hpkg
+          packaging/build-hpkg.sh
 
   build-haiku-nightly:
     timeout-minutes: 60
@@ -41,4 +41,4 @@ jobs:
           architecture: 'x86-64'
           run: |
             ssh user@localhost "pkgman update -y cmd:gcc makefile_engine gcc_syslibs_devel" &&
-            make hpkg
+            packaging/build-hpkg.sh

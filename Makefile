@@ -1,4 +1,6 @@
 # Calendar application build using Haiku's makefile-engine.
+.DEFAULT_GOAL := default
+
 NAME = Calendar
 TYPE = APP
 APP_MIME_SIG = application/x-vnd.hcalendar
@@ -61,11 +63,21 @@ SYSTEM_INCLUDE_PATHS = \
 OPTIMIZE := FULL
 LOCALES = ca cs de en_GB en eo es fur it ro sv tr
 
+ifndef DEVEL_DIRECTORY
 DEVEL_DIRECTORY := \
-	$(shell findpaths -r "makefile_engine" B_FIND_PATH_DEVELOP_DIRECTORY)
-include $(DEVEL_DIRECTORY)/etc/makefile-engine
+	$(shell findpaths -r makefile_engine B_FIND_PATH_DEVELOP_DIRECTORY 2>/dev/null)
+ifeq ($(wildcard $(DEVEL_DIRECTORY)/etc/makefile-engine),)
+DEVEL_DIRECTORY := /boot/system/develop
+endif
+endif
+
+MAKEFILE_ENGINE := $(DEVEL_DIRECTORY)/etc/makefile-engine
+ifeq ($(wildcard $(MAKEFILE_ENGINE)),)
+$(error Haiku's makefile-engine is missing. Build on Haiku with the makefile_engine package installed)
+endif
+include $(MAKEFILE_ENGINE)
 
 .PHONY: hpkg
 
 hpkg:
-	./packaging/build-hpkg.sh
+	./packaging/build-hpkg.sh --publish

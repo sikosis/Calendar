@@ -2,8 +2,16 @@
 
 set -eu
 
+publish=false
+if [ "$#" -eq 1 ] && [ "$1" = "--publish" ]; then
+	publish=true
+elif [ "$#" -ne 0 ]; then
+	echo "Usage: $0 [--publish]" >&2
+	exit 2
+fi
+
 version="0.9.0"
-revision="1"
+revision="2"
 scriptDirectory="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 sourceDirectory="$(CDPATH= cd -- "$scriptDirectory/.." && pwd)"
 outputDirectory="$sourceDirectory/packages"
@@ -79,3 +87,11 @@ mkdir -p "$outputDirectory"
 package create -C "$stageDirectory" "$outputFile"
 
 echo "Created $outputFile"
+
+if [ "$publish" = true ]; then
+	if command -v umami >/dev/null 2>&1; then
+		umami publish "$outputFile"
+	else
+		echo "Skipping publication because umami was not found in PATH."
+	fi
+fi
