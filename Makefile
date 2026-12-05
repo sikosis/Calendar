@@ -77,7 +77,10 @@ $(error Haiku's makefile-engine is missing. Build on Haiku with the makefile_eng
 endif
 include $(MAKEFILE_ENGINE)
 
-.PHONY: hpkg
+.PHONY: hpkg print-build-target
 
 hpkg:
 	./packaging/build-hpkg.sh --publish
+
+print-build-target:
+	@printf '%s\n' "$(TARGET)"

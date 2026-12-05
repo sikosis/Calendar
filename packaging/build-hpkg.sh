@@ -15,7 +15,6 @@ revision="2"
 scriptDirectory="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 sourceDirectory="$(CDPATH= cd -- "$scriptDirectory/.." && pwd)"
 outputDirectory="$sourceDirectory/packages"
-objectDirectory="objects-package"
 
 for commandName in getarch make package sed; do
 	if ! command -v "$commandName" >/dev/null 2>&1; then
@@ -50,13 +49,17 @@ if [ -e "$outputFile" ]; then
 fi
 
 echo "Running portable tests..."
-make -C "$sourceDirectory/tests" clean test
+make -C "$sourceDirectory/tests" test
 
-echo "Building Calendar and binding translations..."
-make -C "$sourceDirectory" OBJ_DIR="$objectDirectory" clean
-make -C "$sourceDirectory" OBJ_DIR="$objectDirectory"
-make -C "$sourceDirectory" OBJ_DIR="$objectDirectory" catkeys
-make -C "$sourceDirectory" OBJ_DIR="$objectDirectory" bindcatalogs
+echo "Checking the Calendar build..."
+make -C "$sourceDirectory" default
+# Skip dependency-file generation when querying the binary path.
+buildTarget="$(make -s --no-print-directory -C "$sourceDirectory" DEPENDS= print-build-target)"
+case "$buildTarget" in
+	/*) ;;
+	*) buildTarget="$sourceDirectory/$buildTarget" ;;
+esac
+make -C "$sourceDirectory" catkeys
 
 stageDirectory="$(mktemp -d "${TMPDIR:-/tmp}/calendar-package.XXXXXXXX")"
 trap 'rm -rf "$stageDirectory"' EXIT HUP INT TERM
@@ -65,8 +68,8 @@ mkdir -p "$stageDirectory/apps"
 mkdir -p "$stageDirectory/data/deskbar/menu/Applications"
 mkdir -p "$stageDirectory/documentation/packages/hcalendar"
 
-cp "$sourceDirectory/$objectDirectory/Calendar" \
-	"$stageDirectory/apps/Calendar"
+cp "$buildTarget" "$stageDirectory/apps/Calendar"
+make -C "$sourceDirectory" bindcatalogs TARGET="$stageDirectory/apps/Calendar"
 cp -R "$sourceDirectory/documentation/." \
 	"$stageDirectory/documentation/packages/hcalendar"
 cp "$sourceDirectory/LICENSE" \

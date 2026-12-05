@@ -69,9 +69,10 @@ make hpkg
 ```
 
 This delegates to `packaging/build-hpkg.sh`, which runs the portable tests,
-performs a clean Calendar build, regenerates and binds translations, and creates
-the package. After a successful build, `make hpkg` publishes the new package
-via `umami publish` when `umami` is available in `PATH`. Run
+uses the same build outputs as `make`, and binds translations into the packaged
+copy of Calendar. It reuses an up-to-date build or compiles any changes before
+creating the package. After a successful build, `make hpkg` publishes the new
+package via `umami publish` when `umami` is available in `PATH`. Run
 `packaging/build-hpkg.sh` directly to build without publishing.
 
 The package is written to:
