@@ -12,7 +12,7 @@ jobs:
         shell: cpa.sh {0}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Start Haiku R1/beta6
         uses: cross-platform-actions/action@v1.6.0
@@ -32,7 +32,7 @@ jobs:
     name: build-haiku-nightly-x86-64
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - uses: korli/action@v0.25.0-haiku4
         with:
@@ -40,5 +40,6 @@ jobs:
           version: nightly
           architecture: 'x86-64'
           run: |
-            ssh user@localhost "pkgman update -y cmd:gcc makefile_engine gcc_syslibs_devel" &&
+            # A full system update can leave the guest needing a reboot.
+            pkgman install -y cmd:make cmd:gcc makefile_engine gcc_syslibs_devel &&
             packaging/build-hpkg.sh
